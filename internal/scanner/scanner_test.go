@@ -107,11 +107,11 @@ func TestScanDirectory(t *testing.T) {
 	// Create a JS file
 	jsContent := `const db = process.env.DATABASE_URL;
 const port = process.env.PORT;`
-	os.WriteFile(filepath.Join(dir, "app.js"), []byte(jsContent), 0644)
+	_ = os.WriteFile(filepath.Join(dir, "app.js"), []byte(jsContent), 0644)
 
 	// Create a Python file
 	pyContent := `url = os.getenv('API_KEY')`
-	os.WriteFile(filepath.Join(dir, "app.py"), []byte(pyContent), 0644)
+	_ = os.WriteFile(filepath.Join(dir, "app.py"), []byte(pyContent), 0644)
 
 	s := New(nil)
 	refs, err := s.Scan(dir)

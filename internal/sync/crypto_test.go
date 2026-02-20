@@ -45,7 +45,7 @@ func TestEncryptDecryptFile(t *testing.T) {
 	outPath := filepath.Join(dir, ".env.decrypted")
 
 	content := "KEY=value\nSECRET=s3cret\n"
-	os.WriteFile(inPath, []byte(content), 0644)
+	_ = os.WriteFile(inPath, []byte(content), 0644)
 
 	err := EncryptFile(inPath, encPath, "mypass")
 	if err != nil {
