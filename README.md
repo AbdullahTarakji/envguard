@@ -47,6 +47,12 @@ sudo mv envguard /usr/local/bin/
 ### Binary Releases
 Download pre-built binaries from [Releases](https://github.com/AbdullahTarakji/envguard/releases).
 
+## 🎬 Demo
+
+<p align="center">
+  <img src="assets/demo.gif" alt="EnvGuard Demo" width="900">
+</p>
+
 ## 🚀 Quick Start
 
 ```bash
@@ -220,11 +226,17 @@ Exit codes: `0` = clean, `1` = warnings only, `2` = errors
 Share `.env` files through git safely with AES-256-GCM encryption:
 
 ```bash
-# Encrypt .env → .env.enc
+# Encrypt .env → .env.enc (from project directory)
 envguard encrypt --password "team-secret"
+
+# Or specify the file path directly
+envguard encrypt .env.staging --password "team-secret"
 
 # Decrypt .env.enc → .env
 envguard decrypt --password "team-secret"
+
+# Decrypt a specific file
+envguard decrypt .env.staging.enc --password "team-secret"
 
 # Password from environment variable
 export ENVGUARD_PASSWORD="team-secret"

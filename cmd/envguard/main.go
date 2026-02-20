@@ -313,8 +313,9 @@ func encryptCmd() *cobra.Command {
 	var password string
 
 	cmd := &cobra.Command{
-		Use:   "encrypt",
+		Use:   "encrypt [file]",
 		Short: "Encrypt .env file",
+		Args:  cobra.MaximumNArgs(1),
 		RunE: func(cmd *cobra.Command, args []string) error {
 			if password == "" {
 				password = os.Getenv("ENVGUARD_PASSWORD")
@@ -324,12 +325,16 @@ func encryptCmd() *cobra.Command {
 			}
 
 			cfg := config.LoadOrDefault(".envguard.yaml")
-			err := envsync.EncryptFile(cfg.EnvFile, cfg.EnvFile+".enc", password)
+			envFile := cfg.EnvFile
+			if len(args) > 0 {
+				envFile = args[0]
+			}
+			err := envsync.EncryptFile(envFile, envFile+".enc", password)
 			if err != nil {
 				return fmt.Errorf("encrypting: %w", err)
 			}
 
-			fmt.Printf("Encrypted %s → %s.enc\n", cfg.EnvFile, cfg.EnvFile)
+			fmt.Printf("Encrypted %s → %s.enc\n", envFile, envFile)
 			return nil
 		},
 	}
@@ -342,8 +347,9 @@ func decryptCmd() *cobra.Command {
 	var password string
 
 	cmd := &cobra.Command{
-		Use:   "decrypt",
+		Use:   "decrypt [file]",
 		Short: "Decrypt .env.enc file",
+		Args:  cobra.MaximumNArgs(1),
 		RunE: func(cmd *cobra.Command, args []string) error {
 			if password == "" {
 				password = os.Getenv("ENVGUARD_PASSWORD")
@@ -353,12 +359,22 @@ func decryptCmd() *cobra.Command {
 			}
 
 			cfg := config.LoadOrDefault(".envguard.yaml")
-			err := envsync.DecryptFile(cfg.EnvFile+".enc", cfg.EnvFile, password)
+			encFile := cfg.EnvFile + ".enc"
+			outFile := cfg.EnvFile
+			if len(args) > 0 {
+				encFile = args[0]
+				// Strip .enc suffix for output if present
+				outFile = strings.TrimSuffix(encFile, ".enc")
+				if outFile == encFile {
+					outFile = encFile + ".decrypted"
+				}
+			}
+			err := envsync.DecryptFile(encFile, outFile, password)
 			if err != nil {
 				return fmt.Errorf("decrypting: %w", err)
 			}
 
-			fmt.Printf("Decrypted %s.enc → %s\n", cfg.EnvFile, cfg.EnvFile)
+			fmt.Printf("Decrypted %s → %s\n", encFile, outFile)
 			return nil
 		},
 	}
