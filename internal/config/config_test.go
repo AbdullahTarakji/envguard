@@ -37,7 +37,7 @@ ignore_vars:
   - PATH
   - HOME
 `
-	os.WriteFile(cfgPath, []byte(content), 0644)
+	_ = os.WriteFile(cfgPath, []byte(content), 0644)
 
 	cfg, err := Load(cfgPath)
 	if err != nil {

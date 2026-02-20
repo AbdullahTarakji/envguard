@@ -16,14 +16,14 @@ func TestCheckGitignore(t *testing.T) {
 	}
 
 	// .gitignore without .env
-	os.WriteFile(filepath.Join(dir, ".gitignore"), []byte("node_modules/\n"), 0644)
+	_ = os.WriteFile(filepath.Join(dir, ".gitignore"), []byte("node_modules/\n"), 0644)
 	f = CheckGitignore(dir, ".env")
 	if f == nil || f.Type != "gitignore_missing_env" {
 		t.Error("expected gitignore_missing_env finding")
 	}
 
 	// .gitignore with .env
-	os.WriteFile(filepath.Join(dir, ".gitignore"), []byte(".env\nnode_modules/\n"), 0644)
+	_ = os.WriteFile(filepath.Join(dir, ".gitignore"), []byte(".env\nnode_modules/\n"), 0644)
 	f = CheckGitignore(dir, ".env")
 	if f != nil {
 		t.Errorf("expected no finding, got: %+v", f)
@@ -37,7 +37,7 @@ func TestScanForSecrets(t *testing.T) {
 AWS_KEY=AKIAIOSFODNN7EXAMPLE1
 -----BEGIN RSA PRIVATE KEY-----
 normal_line=hello`
-	os.WriteFile(file, []byte(content), 0644)
+	_ = os.WriteFile(file, []byte(content), 0644)
 
 	findings, err := ScanForSecrets(file, DefaultPatterns())
 	if err != nil {
@@ -58,7 +58,7 @@ func TestInstallHook(t *testing.T) {
 	}
 
 	// Create .git dir
-	os.MkdirAll(filepath.Join(dir, ".git"), 0755)
+	_ = os.MkdirAll(filepath.Join(dir, ".git"), 0755)
 	err = InstallHook(dir)
 	if err != nil {
 		t.Fatalf("unexpected error: %v", err)
