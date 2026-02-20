@@ -1,5 +1,5 @@
 # Binaries
-envguard
+/envguard
 *.exe
 *.dll
 *.so
